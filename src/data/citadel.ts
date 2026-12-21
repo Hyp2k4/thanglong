@@ -170,8 +170,8 @@ export const UI_COPY = {
       },
     ],
     footerNote: {
-      vi: 'Hoàng thành Thăng Long – Hà Nội · Trang giới thiệu song ngữ Việt – Anh',
-      en: 'Imperial Citadel of Thăng Long – Hanoi · Vietnamese & English Guide',
+      vi: 'Nhóm Hoàng Thành Thăng Long - Hà Nội · Trang giới thiệu song ngữ Việt – Anh',
+      en: 'Group Imperial Citadel of Thăng Long – Hanoi · Vietnamese & English Guide',
     },
   },
 } as const;
