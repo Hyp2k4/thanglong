@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-alabaster: #F8F7F2;
+  --color-limestone: #ECEAE1;
+  --color-stone-rule: #D6D2C6;
+  --color-ink: #1A1916;
+  --color-ink-muted: #555148;
+  --color-ink-subtle: #736E63;
+  --color-celadon: #1E4D45;
+  --color-celadon-hover: #173D36;
+  --color-celadon-tint: #E4ECE9;
+  --color-ochre: #8C6429;
+  --color-vermilion: #872B1E;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+}
+
+.drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  float: left;
+  font-size: 4.1rem;
+  line-height: 0.82;
+  padding-right: 0.55rem;
+  padding-top: 0.25rem;
+  color: var(--color-celadon);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Thăng Long — Imperial Citadel Presentation",
+  "description": "An interactive editorial presentation and original tourism website introduction for the Central Sector of the Imperial Citadel of Thăng Long – Hanoi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
