@@ -21,18 +21,17 @@ export function TopBar({ lang, activeSection, onToggleLang }: TopBarProps) {
     { id: 'intro', label: UI_COPY.nav.intro[lang] },
     { id: 'monuments', label: UI_COPY.nav.monuments[lang] },
     { id: 'timeline', label: UI_COPY.nav.timeline[lang] },
-    { id: 'visit', label: UI_COPY.nav.visit[lang] },
   ];
 
   return (
     <header className="sticky top-0 z-30 border-b border-stone-rule bg-alabaster/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-5 sm:px-8 lg:px-10">
-        <div className="flex items-center gap-4">
+      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6 lg:gap-8 lg:px-10">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
           <img
             src="/assets/aistudio/Logo_Ho_ng_th_nh_Th_ng_Long_952d3c8f.jpg"
             alt={UI_COPY.intro.logoAlt[lang]}
             referrerPolicy="no-referrer"
-            className="h-10 w-10 object-contain mix-blend-multiply"
+            className="h-10 w-10 shrink-0 object-contain mix-blend-multiply"
           />
           <a
             href="#top"
@@ -41,9 +40,10 @@ export function TopBar({ lang, activeSection, onToggleLang }: TopBarProps) {
             {UI_COPY.brand}
           </a>
         </div>
+
         <nav
           aria-label={lang === 'vi' ? 'Điều hướng chính' : 'Primary navigation'}
-          className="hidden items-center gap-8 md:flex"
+          className="hidden items-center gap-4 md:flex lg:gap-8"
         >
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
@@ -87,5 +87,6 @@ export function TopBar({ lang, activeSection, onToggleLang }: TopBarProps) {
         className="h-[2px] w-full bg-celadon"
       />
     </header>
+
   );
 }
