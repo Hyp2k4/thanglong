@@ -27,15 +27,20 @@ export function TopBar({ lang, activeSection, onToggleLang }: TopBarProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-stone-rule bg-alabaster/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-5 sm:px-8 lg:px-10">
-        {/* Zone 1: Single wordmark */}
-        <a
-          href="#top"
-          className="shrink-0 whitespace-nowrap font-serif text-2xl font-semibold tracking-tight text-ink transition-colors hover:text-celadon focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-celadon"
-        >
-          {UI_COPY.brand}
-        </a>
-
-        {/* Zone 2: 4 concise single-line links */}
+        <div className="flex items-center gap-4">
+          <img
+            src="/assets/aistudio/Logo_Ho_ng_th_nh_Th_ng_Long_952d3c8f.jpg"
+            alt={UI_COPY.intro.logoAlt[lang]}
+            referrerPolicy="no-referrer"
+            className="h-10 w-10 object-contain mix-blend-multiply"
+          />
+          <a
+            href="#top"
+            className="shrink-0 whitespace-nowrap font-serif text-2xl font-semibold tracking-tight text-ink transition-colors hover:text-celadon focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-celadon"
+          >
+            {UI_COPY.brand}
+          </a>
+        </div>
         <nav
           aria-label={lang === 'vi' ? 'Điều hướng chính' : 'Primary navigation'}
           className="hidden items-center gap-8 md:flex"
@@ -46,9 +51,8 @@ export function TopBar({ lang, activeSection, onToggleLang }: TopBarProps) {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-celadon ${
-                  isActive ? 'text-celadon' : 'text-ink-muted hover:text-ink'
-                }`}
+                className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-celadon ${isActive ? 'text-celadon' : 'text-ink-muted hover:text-ink'
+                  }`}
               >
                 {item.label}
                 {isActive && (
