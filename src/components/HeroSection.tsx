@@ -1,14 +1,9 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, Moon, Sun } from 'lucide-react';
-import type { Language } from '../data/citadel';
 import { IMAGES, UI_COPY } from '../data/citadel';
 
-interface HeroSectionProps {
-  lang: Language;
-}
-
-export function HeroSection({ lang }: HeroSectionProps) {
+export function HeroSection() {
   const [mood, setMood] = useState<'day' | 'night'>('night');
   const containerRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
@@ -24,7 +19,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
     <section
       id="top"
       ref={containerRef}
-      aria-label={UI_COPY.hero.title[lang]}
+      aria-label={UI_COPY.hero.title}
       className="relative flex min-h-[calc(100vh-4rem)] max-h-[860px] w-full items-end overflow-hidden bg-[#171613] text-[#FAF9F5]"
     >
       {/* Crossfading real Đoan Môn photographs (Daylight vs Twilight lanterns) */}
@@ -36,7 +31,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
           <motion.img
             key={mood}
             src={mood === 'day' ? IMAGES.doanMonDay : IMAGES.doanMonNight}
-            alt={mood === 'day' ? UI_COPY.hero.captionDay[lang] : UI_COPY.hero.captionNight[lang]}
+            alt={mood === 'day' ? UI_COPY.hero.captionDay : UI_COPY.hero.captionNight}
             referrerPolicy="no-referrer"
             initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -59,22 +54,21 @@ export function HeroSection({ lang }: HeroSectionProps) {
 
       <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 pb-14 pt-28 sm:px-10 sm:pb-20">
         <motion.div
-          key={lang}
           initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-3xl"
         >
           <p className="mb-4 text-xs font-medium tracking-[0.14em] text-[#EAE6DC]/95">
-            {UI_COPY.hero.kicker[lang]}
+            {UI_COPY.hero.kicker}
           </p>
 
           <h1 className="font-serif text-[clamp(2.5rem,5.2vw,4.5rem)] font-semibold leading-[1.04] tracking-[-0.01em] text-[#FAF9F5]">
-            {UI_COPY.hero.title[lang]}
+            {UI_COPY.hero.title}
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E7E3D8] sm:text-lg">
-            {UI_COPY.hero.subtitle[lang]}
+            {UI_COPY.hero.subtitle}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -82,7 +76,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
               href="#monuments"
               className="group inline-flex items-center gap-2.5 whitespace-nowrap bg-[#FAF9F5] px-6 py-3 text-sm font-medium text-[#1A1916] transition-colors hover:bg-[#ECEAE1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F5]"
             >
-              <span>{UI_COPY.hero.cta[lang]}</span>
+              <span>{UI_COPY.hero.cta}</span>
               <ArrowDown
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
                 aria-hidden="true"
@@ -92,7 +86,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
             {/* Subtle real-photo Day / Twilight atmosphere switch */}
             <div
               role="group"
-              aria-label={lang === 'vi' ? 'Chuyển ánh sáng ảnh' : 'Switch hero lighting'}
+              aria-label="Switch hero lighting"
               className="inline-flex border border-[#FAF9F5]/40 bg-[#12110E]/45 p-0.5 backdrop-blur-xs"
             >
               <button
@@ -106,7 +100,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
                 }`}
               >
                 <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{UI_COPY.hero.dayMode[lang]}</span>
+                <span>{UI_COPY.hero.dayMode}</span>
               </button>
               <button
                 type="button"
@@ -119,14 +113,14 @@ export function HeroSection({ lang }: HeroSectionProps) {
                 }`}
               >
                 <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{UI_COPY.hero.twilightMode[lang]}</span>
+                <span>{UI_COPY.hero.twilightMode}</span>
               </button>
             </div>
           </div>
         </motion.div>
 
         <p className="mt-10 font-serif text-xs italic text-[#ECE7DA] lg:absolute lg:bottom-14 lg:right-10 lg:mt-0 lg:text-right">
-          {mood === 'day' ? UI_COPY.hero.captionDay[lang] : UI_COPY.hero.captionNight[lang]}
+          {mood === 'day' ? UI_COPY.hero.captionDay : UI_COPY.hero.captionNight}
         </p>
       </div>
     </section>

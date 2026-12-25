@@ -1,15 +1,10 @@
 import { useRef, useState } from 'react';
 import { MoveHorizontal } from 'lucide-react';
-import type { Language } from '../data/citadel';
 import { IMAGES, UI_COPY } from '../data/citadel';
 
 type ComparePair = 'doan-mon' | 'kinh-thien';
 
-interface DayNightSliderProps {
-  lang: Language;
-}
-
-export function DayNightSlider({ lang }: DayNightSliderProps) {
+export function DayNightSlider() {
   const [pair, setPair] = useState<ComparePair>('doan-mon');
   const [split, setSplit] = useState(50);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -27,41 +22,37 @@ export function DayNightSlider({ lang }: DayNightSliderProps) {
   const leftImg = isDoanMon ? IMAGES.doanMonDay : IMAGES.dragonStepsArchive;
   const rightImg = isDoanMon ? IMAGES.doanMonNight : IMAGES.dragonSteps;
   const leftAlt = isDoanMon
-    ? UI_COPY.hero.captionDay[lang]
-    : lang === 'vi'
-    ? 'Ảnh tư liệu xưa thềm rồng Điện Kính Thiên'
+    ? UI_COPY.hero.captionDay
     : 'Archival photograph of Kính Thiên Palace dragon steps';
   const rightAlt = isDoanMon
-    ? UI_COPY.hero.captionNight[lang]
-    : lang === 'vi'
-    ? 'Thềm rồng Điện Kính Thiên hiện nay'
+    ? UI_COPY.hero.captionNight
     : 'Kính Thiên Palace dragon steps today';
   const leftBadge = isDoanMon
-    ? UI_COPY.compare.beforeLabel[lang]
-    : UI_COPY.compare.archiveLabel[lang];
+    ? UI_COPY.compare.beforeLabel
+    : UI_COPY.compare.archiveLabel;
   const rightBadge = isDoanMon
-    ? UI_COPY.compare.afterLabel[lang]
-    : UI_COPY.compare.modernLabel[lang];
+    ? UI_COPY.compare.afterLabel
+    : UI_COPY.compare.modernLabel;
 
   return (
     <div className="mb-16 border-b border-stone-rule pb-14">
       <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
           <p className="text-xs font-medium tracking-[0.14em] text-ochre">
-            {UI_COPY.compare.kicker[lang]}
+            {UI_COPY.compare.kicker}
           </p>
           <h3 className="mt-1.5 font-serif text-2xl font-semibold text-ink sm:text-3xl">
-            {UI_COPY.compare.heading[lang]}
+            {UI_COPY.compare.heading}
           </h3>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted">
-            {UI_COPY.compare.lead[lang]}
+            {UI_COPY.compare.lead}
           </p>
         </div>
 
         {/* Pair switcher */}
         <div
           role="tablist"
-          aria-label={UI_COPY.compare.heading[lang]}
+          aria-label={UI_COPY.compare.heading}
           className="flex shrink-0 gap-1 border border-stone-rule bg-white p-0.5 self-start lg:self-end"
         >
           <button
@@ -78,7 +69,7 @@ export function DayNightSlider({ lang }: DayNightSliderProps) {
                 : 'text-ink-muted hover:text-ink'
             }`}
           >
-            {UI_COPY.compare.tabDoanMon[lang]}
+            {UI_COPY.compare.tabDoanMon}
           </button>
           <button
             type="button"
@@ -94,7 +85,7 @@ export function DayNightSlider({ lang }: DayNightSliderProps) {
                 : 'text-ink-muted hover:text-ink'
             }`}
           >
-            {UI_COPY.compare.tabKinhThien[lang]}
+            {UI_COPY.compare.tabKinhThien}
           </button>
         </div>
       </div>
@@ -164,7 +155,7 @@ export function DayNightSlider({ lang }: DayNightSliderProps) {
           max={96}
           value={split}
           onChange={(e) => setSplit(Number(e.target.value))}
-          aria-label={UI_COPY.compare.ariaSlider[lang]}
+          aria-label={UI_COPY.compare.ariaSlider}
           className="sr-only focus-visible:not-sr-only"
         />
       </div>

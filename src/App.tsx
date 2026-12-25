@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import type { Language } from './data/citadel';
 import { TopBar } from './components/TopBar';
 import { HeroSection } from './components/HeroSection';
 import { IntroSection } from './components/IntroSection';
@@ -8,37 +7,8 @@ import { MonumentsSection } from './components/MonumentsSection';
 import { StratigraphySection } from './components/StratigraphySection';
 import { VisitFooter } from './components/VisitFooter';
 
-const LANG_STORAGE_KEY = 'thang-long-lang';
-
-function getInitialLang(): Language {
-  const params = new URLSearchParams(window.location.search);
-  const queryLang = params.get('lang');
-  if (queryLang === 'en' || queryLang === 'vi') return queryLang;
-  try {
-    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-    if (saved === 'en' || saved === 'vi') return saved;
-  } catch {
-    // Ignore storage errors in restricted contexts
-  }
-  return 'vi';
-}
-
 export default function App() {
-  const [lang, setLang] = useState<Language>(getInitialLang);
   const [activeSection, setActiveSection] = useState('intro');
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.title =
-      lang === 'vi'
-        ? 'Hoàng thành Thăng Long — Di sản Văn hóa Thế giới'
-        : 'Imperial Citadel of Thăng Long — UNESCO World Heritage';
-    try {
-      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
-    } catch {
-      // Ignore storage errors
-    }
-  }, [lang]);
 
   // Track active navigation link softly on scroll
   useEffect(() => {
@@ -68,27 +38,19 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  const handleToggleLang = () => {
-    setLang((prev) => (prev === 'vi' ? 'en' : 'vi'));
-  };
-
   return (
     <MotionConfig reducedMotion="user">
-      <div data-lang={lang} className="min-h-screen bg-alabaster text-ink">
-        <TopBar
-          lang={lang}
-          activeSection={activeSection}
-          onToggleLang={handleToggleLang}
-        />
+      <div className="min-h-screen bg-alabaster text-ink">
+        <TopBar activeSection={activeSection} />
 
         <main>
-          <HeroSection lang={lang} />
-          <IntroSection lang={lang} />
-          <MonumentsSection lang={lang} />
-          <StratigraphySection lang={lang} />
+          <HeroSection />
+          <IntroSection />
+          <MonumentsSection />
+          <StratigraphySection />
         </main>
 
-        <VisitFooter lang={lang} onToggleLang={handleToggleLang} />
+        <VisitFooter />
       </div>
     </MotionConfig>
   );

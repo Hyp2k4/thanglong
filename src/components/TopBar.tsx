@@ -1,15 +1,11 @@
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Globe } from 'lucide-react';
-import type { Language } from '../data/citadel';
 import { UI_COPY } from '../data/citadel';
 
 interface TopBarProps {
-  lang: Language;
   activeSection: string;
-  onToggleLang: () => void;
 }
 
-export function TopBar({ lang, activeSection, onToggleLang }: TopBarProps) {
+export function TopBar({ activeSection }: TopBarProps) {
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -18,9 +14,9 @@ export function TopBar({ lang, activeSection, onToggleLang }: TopBarProps) {
   });
 
   const navItems = [
-    { id: 'intro', label: UI_COPY.nav.intro[lang] },
-    { id: 'monuments', label: UI_COPY.nav.monuments[lang] },
-    { id: 'timeline', label: UI_COPY.nav.timeline[lang] },
+    { id: 'intro', label: UI_COPY.nav.intro },
+    { id: 'monuments', label: UI_COPY.nav.monuments },
+    { id: 'timeline', label: UI_COPY.nav.timeline },
   ];
 
   return (
@@ -29,7 +25,7 @@ export function TopBar({ lang, activeSection, onToggleLang }: TopBarProps) {
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
           <img
             src="/assets/aistudio/Logo_Ho_ng_th_nh_Th_ng_Long_952d3c8f.jpg"
-            alt={UI_COPY.intro.logoAlt[lang]}
+            alt={UI_COPY.intro.logoAlt}
             referrerPolicy="no-referrer"
             className="h-10 w-10 shrink-0 object-contain mix-blend-multiply"
           />
@@ -42,7 +38,7 @@ export function TopBar({ lang, activeSection, onToggleLang }: TopBarProps) {
         </div>
 
         <nav
-          aria-label={lang === 'vi' ? 'Điều hướng chính' : 'Primary navigation'}
+          aria-label="Primary navigation"
           className="hidden items-center gap-4 md:flex lg:gap-8"
         >
           {navItems.map((item) => {
@@ -51,8 +47,9 @@ export function TopBar({ lang, activeSection, onToggleLang }: TopBarProps) {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-celadon ${isActive ? 'text-celadon' : 'text-ink-muted hover:text-ink'
-                  }`}
+                className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-celadon ${
+                  isActive ? 'text-celadon' : 'text-ink-muted hover:text-ink'
+                }`}
               >
                 {item.label}
                 {isActive && (
@@ -68,16 +65,12 @@ export function TopBar({ lang, activeSection, onToggleLang }: TopBarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Single bilingual switch action */}
-        <button
-          type="button"
-          onClick={onToggleLang}
-          aria-label={lang === 'vi' ? 'Switch language to English' : 'Chuyển ngôn ngữ sang Tiếng Việt'}
-          className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap border border-stone-rule bg-white px-3.5 py-2 text-xs font-medium tracking-wide text-ink transition-colors hover:border-celadon hover:text-celadon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-celadon"
+        <a
+          href="#visit"
+          className="inline-flex shrink-0 items-center whitespace-nowrap border border-stone-rule bg-white px-3.5 py-2 text-xs font-medium tracking-wide text-ink transition-colors hover:border-celadon hover:text-celadon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-celadon"
         >
-          <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{lang === 'vi' ? 'English' : 'Tiếng Việt'}</span>
-        </button>
+          {UI_COPY.nav.visit}
+        </a>
       </div>
 
       {/* Subtle reading progress hairline */}
@@ -87,6 +80,5 @@ export function TopBar({ lang, activeSection, onToggleLang }: TopBarProps) {
         className="h-[2px] w-full bg-celadon"
       />
     </header>
-
   );
 }

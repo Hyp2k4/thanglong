@@ -1,17 +1,12 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
-import type { Language } from '../data/citadel';
 import { MONUMENTS, UI_COPY } from '../data/citadel';
 import { getWrappedIndex } from '../utils/presentation';
 import { EditorialImage } from './EditorialImage';
 import { DayNightSlider } from './DayNightSlider';
 
-interface MonumentsSectionProps {
-  lang: Language;
-}
-
-export function MonumentsSection({ lang }: MonumentsSectionProps) {
+export function MonumentsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const prefersReduced = useReducedMotion();
@@ -40,25 +35,25 @@ export function MonumentsSection({ lang }: MonumentsSectionProps) {
       className="scroll-mt-16 bg-limestone/45 py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10">
-        <DayNightSlider lang={lang} />
+        <DayNightSlider />
 
         <div className="flex flex-col justify-between gap-6 border-b border-stone-rule pb-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-medium tracking-[0.14em] text-ochre">
-              {UI_COPY.monumentsSection.kicker[lang]}
+              {UI_COPY.monumentsSection.kicker}
             </p>
             <h2
               id="monuments-heading"
               className="mt-2 font-serif text-[clamp(2rem,3.4vw,2.9rem)] font-semibold leading-[1.08] text-ink"
             >
-              {UI_COPY.monumentsSection.heading[lang]}
+              {UI_COPY.monumentsSection.heading}
             </h2>
           </div>
 
           {/* Clean single-row monument selector */}
           <div
             role="tablist"
-            aria-label={UI_COPY.monumentsSection.heading[lang]}
+            aria-label={UI_COPY.monumentsSection.heading}
             className="flex flex-wrap gap-1 lg:flex-nowrap"
           >
             {MONUMENTS.map((item, idx) => {
@@ -76,7 +71,7 @@ export function MonumentsSection({ lang }: MonumentsSectionProps) {
                       : 'text-ink-muted hover:bg-white hover:text-ink'
                   }`}
                 >
-                  {item.tabLabel[lang]}
+                  {item.tabLabel}
                 </button>
               );
             })}
@@ -86,7 +81,7 @@ export function MonumentsSection({ lang }: MonumentsSectionProps) {
         {/* Active Monument Plate */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={`${active.id}-${lang}`}
+            key={active.id}
             initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -8 }}
@@ -97,19 +92,19 @@ export function MonumentsSection({ lang }: MonumentsSectionProps) {
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
-                aria-label={`${UI_COPY.monumentsSection.zoomHint[lang]}: ${active.title[lang]}`}
+                aria-label={`${UI_COPY.monumentsSection.zoomHint}: ${active.title}`}
                 className="group relative block w-full overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-celadon"
               >
                 <EditorialImage
                   src={active.image}
-                  alt={active.title[lang]}
+                  alt={active.title}
                   className="aspect-[4/3] w-full bg-limestone"
                   imgClassName="group-hover:scale-[1.03]"
                   priority
                 />
                 <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-[#141310]/75 px-3 py-1.5 text-xs font-medium text-[#FAF9F5] opacity-90 transition-opacity group-hover:opacity-100">
                   <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{UI_COPY.monumentsSection.zoomHint[lang]}</span>
+                  <span>{UI_COPY.monumentsSection.zoomHint}</span>
                 </span>
               </button>
               <figcaption className="mt-3 font-serif text-sm italic text-ink-subtle">
@@ -117,47 +112,47 @@ export function MonumentsSection({ lang }: MonumentsSectionProps) {
                   {active.figure}
                 </span>
                 <span aria-hidden="true"> — </span>
-                {active.caption[lang]}
+                {active.caption}
               </figcaption>
             </figure>
 
             <div className="flex flex-col justify-between lg:col-span-5">
               <div>
                 <p className="text-xs font-medium tracking-[0.08em] text-celadon">
-                  {active.subtitle[lang]}
+                  {active.subtitle}
                 </p>
                 <h3 className="mt-1.5 font-serif text-3xl font-semibold text-ink sm:text-[2.1rem]">
-                  {active.title[lang]}
+                  {active.title}
                 </h3>
                 <p className="mt-4 text-[15px] leading-[1.72] text-ink-muted">
-                  {active.description[lang]}
+                  {active.description}
                 </p>
 
                 <dl className="mt-7 divide-y divide-stone-rule border-y border-stone-rule text-sm">
                   <div className="grid grid-cols-3 gap-4 py-3">
-                    <dt className="text-ink-subtle">{UI_COPY.monumentsSection.labels.period[lang]}</dt>
-                    <dd className="col-span-2 text-ink">{active.period[lang]}</dd>
+                    <dt className="text-ink-subtle">{UI_COPY.monumentsSection.labels.period}</dt>
+                    <dd className="col-span-2 text-ink">{active.period}</dd>
                   </div>
                   <div className="grid grid-cols-3 gap-4 py-3">
-                    <dt className="text-ink-subtle">{UI_COPY.monumentsSection.labels.material[lang]}</dt>
-                    <dd className="col-span-2 text-ink">{active.material[lang]}</dd>
+                    <dt className="text-ink-subtle">{UI_COPY.monumentsSection.labels.material}</dt>
+                    <dd className="col-span-2 text-ink">{active.material}</dd>
                   </div>
                   <div className="grid grid-cols-3 gap-4 py-3">
-                    <dt className="text-ink-subtle">{UI_COPY.monumentsSection.labels.role[lang]}</dt>
-                    <dd className="col-span-2 text-ink">{active.role[lang]}</dd>
+                    <dt className="text-ink-subtle">{UI_COPY.monumentsSection.labels.role}</dt>
+                    <dd className="col-span-2 text-ink">{active.role}</dd>
                   </div>
                 </dl>
               </div>
 
               <div className="mt-6 flex items-end justify-between gap-4">
                 <p className="font-serif text-sm italic leading-relaxed text-ink-muted">
-                  {UI_COPY.monumentsSection.labels.note[lang]}: {active.visitorNote[lang]}
+                  {UI_COPY.monumentsSection.labels.note}: {active.visitorNote}
                 </p>
 
                 <div className="flex shrink-0 items-center gap-1.5">
                   <button
                     type="button"
-                    aria-label={UI_COPY.monumentsSection.prevPhoto[lang]}
+                    aria-label={UI_COPY.monumentsSection.prevPhoto}
                     onClick={() =>
                       setActiveIndex((curr) => getWrappedIndex(curr, -1, MONUMENTS.length))
                     }
@@ -167,7 +162,7 @@ export function MonumentsSection({ lang }: MonumentsSectionProps) {
                   </button>
                   <button
                     type="button"
-                    aria-label={UI_COPY.monumentsSection.nextPhoto[lang]}
+                    aria-label={UI_COPY.monumentsSection.nextPhoto}
                     onClick={() =>
                       setActiveIndex((curr) => getWrappedIndex(curr, 1, MONUMENTS.length))
                     }
@@ -201,7 +196,7 @@ export function MonumentsSection({ lang }: MonumentsSectionProps) {
                 >
                   <img
                     src={item.image}
-                    alt={item.title[lang]}
+                    alt={item.title}
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -210,7 +205,7 @@ export function MonumentsSection({ lang }: MonumentsSectionProps) {
                   <span className="mr-1.5 font-mono text-[11px] tabular-nums text-ink-subtle">
                     {item.figure}
                   </span>
-                  {item.tabLabel[lang]}
+                  {item.tabLabel}
                 </p>
               </button>
             );
@@ -224,7 +219,7 @@ export function MonumentsSection({ lang }: MonumentsSectionProps) {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={active.title[lang]}
+            aria-label={active.title}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -238,11 +233,11 @@ export function MonumentsSection({ lang }: MonumentsSectionProps) {
             >
               <div className="mb-3 flex items-center justify-between text-[#FAF9F5]">
                 <p className="font-serif text-xl font-semibold">
-                  {active.title[lang]}
+                  {active.title}
                 </p>
                 <button
                   type="button"
-                  aria-label={UI_COPY.monumentsSection.closeLightbox[lang]}
+                  aria-label={UI_COPY.monumentsSection.closeLightbox}
                   onClick={() => setLightboxOpen(false)}
                   className="flex h-10 w-10 items-center justify-center text-[#FAF9F5]/80 transition-colors hover:bg-white/10 hover:text-white"
                 >
@@ -253,13 +248,13 @@ export function MonumentsSection({ lang }: MonumentsSectionProps) {
               <div className="relative overflow-hidden bg-[#1D1B17]">
                 <img
                   src={active.image}
-                  alt={active.title[lang]}
+                  alt={active.title}
                   referrerPolicy="no-referrer"
                   className="max-h-[75vh] w-full object-contain"
                 />
                 <button
                   type="button"
-                  aria-label={UI_COPY.monumentsSection.prevPhoto[lang]}
+                  aria-label={UI_COPY.monumentsSection.prevPhoto}
                   onClick={() =>
                     setActiveIndex((curr) => getWrappedIndex(curr, -1, MONUMENTS.length))
                   }
@@ -269,7 +264,7 @@ export function MonumentsSection({ lang }: MonumentsSectionProps) {
                 </button>
                 <button
                   type="button"
-                  aria-label={UI_COPY.monumentsSection.nextPhoto[lang]}
+                  aria-label={UI_COPY.monumentsSection.nextPhoto}
                   onClick={() =>
                     setActiveIndex((curr) => getWrappedIndex(curr, 1, MONUMENTS.length))
                   }
@@ -280,7 +275,7 @@ export function MonumentsSection({ lang }: MonumentsSectionProps) {
               </div>
 
               <p className="mt-3 font-serif text-sm italic text-[#DDD7C9]">
-                {active.caption[lang]}
+                {active.caption}
               </p>
             </div>
           </motion.div>

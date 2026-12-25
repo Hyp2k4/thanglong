@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Copy } from 'lucide-react';
-import type { Language } from '../data/citadel';
 import { IMAGES, UI_COPY } from '../data/citadel';
 import {
   countWords,
@@ -9,15 +8,11 @@ import {
   joinParagraphs,
 } from '../utils/presentation';
 
-interface IntroSectionProps {
-  lang: Language;
-}
-
-export function IntroSection({ lang }: IntroSectionProps) {
+export function IntroSection() {
   const [copied, setCopied] = useState(false);
   const prefersReduced = useReducedMotion();
 
-  const paragraphs = UI_COPY.intro.paragraphs[lang];
+  const paragraphs = UI_COPY.intro.paragraphs;
   const fullText = useMemo(() => joinParagraphs(paragraphs), [paragraphs]);
   const words = useMemo(() => countWords(fullText), [fullText]);
   const readSeconds = useMemo(() => estimateReadSeconds(words), [words]);
@@ -55,26 +50,26 @@ export function IntroSection({ lang }: IntroSectionProps) {
           <div className="mb-6 inline-block bg-alabaster">
             <img
               src={IMAGES.officialLogo}
-              alt={UI_COPY.intro.logoAlt[lang]}
+              alt={UI_COPY.intro.logoAlt}
               referrerPolicy="no-referrer"
               className="h-28 w-28 object-contain mix-blend-multiply sm:h-32 sm:w-32"
             />
           </div>
 
           <p className="text-xs font-medium tracking-[0.14em] text-ochre">
-            {UI_COPY.intro.kicker[lang]}
+            {UI_COPY.intro.kicker}
           </p>
           <h2
             id="intro-heading"
             className="mt-3 font-serif text-[clamp(2rem,3.4vw,2.9rem)] font-semibold leading-[1.08] text-ink"
           >
-            {UI_COPY.intro.heading[lang]}
+            {UI_COPY.intro.heading}
           </h2>
 
           <p className="mt-5 font-mono text-xs tabular-nums text-ink-subtle">
-            {words} {UI_COPY.intro.wordLabel[lang]}
+            {words} {UI_COPY.intro.wordLabel}
             <span aria-hidden="true"> · </span>
-            ~{readSeconds} {UI_COPY.intro.readLabel[lang]}
+            ~{readSeconds} {UI_COPY.intro.readLabel}
           </p>
 
           <button
@@ -85,12 +80,12 @@ export function IntroSection({ lang }: IntroSectionProps) {
             {copied ? (
               <>
                 <Check className="h-3.5 w-3.5 text-celadon" aria-hidden="true" />
-                <span>{UI_COPY.intro.copiedBtn[lang]}</span>
+                <span>{UI_COPY.intro.copiedBtn}</span>
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
-                <span>{UI_COPY.intro.copyBtn[lang]}</span>
+                <span>{UI_COPY.intro.copyBtn}</span>
               </>
             )}
           </button>
@@ -100,7 +95,7 @@ export function IntroSection({ lang }: IntroSectionProps) {
         <article className="max-w-[68ch] space-y-5 lg:col-span-8">
           {paragraphs.map((paragraph, index) => (
             <p
-              key={`${lang}-${index}`}
+              key={index}
               className={`font-serif text-[1.2rem] leading-[1.78] text-ink sm:text-[1.28rem] ${
                 index === 0 ? 'drop-cap' : ''
               }`}
@@ -114,11 +109,11 @@ export function IntroSection({ lang }: IntroSectionProps) {
       {/* Four quiet heritage metrics */}
       <div className="mt-20 grid grid-cols-2 gap-8 border-y border-stone-rule py-8 md:grid-cols-4">
         {UI_COPY.intro.stats.map((stat) => (
-          <div key={stat.label.en}>
+          <div key={stat.label}>
             <p className="font-serif text-3xl font-semibold lining-nums tabular-nums text-celadon sm:text-4xl">
-              {lang === 'vi' ? stat.value : stat.valueEn}
+              {stat.value}
             </p>
-            <p className="mt-1.5 text-xs text-ink-muted">{stat.label[lang]}</p>
+            <p className="mt-1.5 text-xs text-ink-muted">{stat.label}</p>
           </div>
         ))}
       </div>

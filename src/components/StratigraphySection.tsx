@@ -1,13 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import type { Language } from '../data/citadel';
 import { STRATIGRAPHY, UI_COPY } from '../data/citadel';
 
-interface StratigraphySectionProps {
-  lang: Language;
-}
-
-export function StratigraphySection({ lang }: StratigraphySectionProps) {
+export function StratigraphySection() {
   const [selectedId, setSelectedId] = useState('ly');
   const prefersReduced = useReducedMotion();
   const active =
@@ -27,16 +22,16 @@ export function StratigraphySection({ lang }: StratigraphySectionProps) {
       >
         <div className="max-w-3xl">
           <p className="text-xs font-medium tracking-[0.14em] text-ochre">
-            {UI_COPY.timelineSection.kicker[lang]}
+            {UI_COPY.timelineSection.kicker}
           </p>
           <h2
             id="timeline-heading"
             className="mt-2 font-serif text-[clamp(2rem,3.4vw,2.9rem)] font-semibold leading-[1.08] text-ink"
           >
-            {UI_COPY.timelineSection.heading[lang]}
+            {UI_COPY.timelineSection.heading}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-ink-muted">
-            {UI_COPY.timelineSection.lead[lang]}
+            {UI_COPY.timelineSection.lead}
           </p>
         </div>
 
@@ -44,7 +39,7 @@ export function StratigraphySection({ lang }: StratigraphySectionProps) {
           {/* Interactive vertical soil strata stack */}
           <div
             role="listbox"
-            aria-label={UI_COPY.timelineSection.heading[lang]}
+            aria-label={UI_COPY.timelineSection.heading}
             className="flex flex-col border-y border-stone-rule lg:col-span-6"
           >
             {STRATIGRAPHY.map((layer) => {
@@ -74,10 +69,10 @@ export function StratigraphySection({ lang }: StratigraphySectionProps) {
                           isSelected ? 'text-celadon' : 'text-ink'
                         }`}
                       >
-                        {layer.era[lang]}
+                        {layer.era}
                       </p>
                       <p className="mt-0.5 truncate text-xs text-ink-subtle">
-                        {layer.location[lang]}
+                        {layer.location}
                       </p>
                     </div>
                   </div>
@@ -97,7 +92,7 @@ export function StratigraphySection({ lang }: StratigraphySectionProps) {
           <div className="lg:col-span-6 lg:pt-1">
             <AnimatePresence mode="wait">
               <motion.article
-                key={`${active.id}-${lang}`}
+                key={active.id}
                 initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -6 }}
@@ -116,27 +111,27 @@ export function StratigraphySection({ lang }: StratigraphySectionProps) {
                 </div>
 
                 <p className="mt-6 text-xs font-medium tracking-[0.1em] text-ochre">
-                  {active.era[lang]}
+                  {active.era}
                 </p>
                 <h3 className="mt-1.5 font-serif text-3xl font-semibold leading-tight text-ink">
-                  {active.headline[lang]}
+                  {active.headline}
                 </h3>
                 <p className="mt-4 text-[15px] leading-[1.75] text-ink-muted">
-                  {active.narrative[lang]}
+                  {active.narrative}
                 </p>
 
                 <dl className="mt-8 divide-y divide-stone-rule/70 border-t border-stone-rule text-sm">
                   <div className="py-3.5">
                     <dt className="text-xs text-ink-subtle">
-                      {UI_COPY.timelineSection.artifactsLabel[lang]}
+                      {UI_COPY.timelineSection.artifactsLabel}
                     </dt>
-                    <dd className="mt-1 text-ink">{active.artifacts[lang]}</dd>
+                    <dd className="mt-1 text-ink">{active.artifacts}</dd>
                   </div>
                   <div className="py-3.5">
                     <dt className="text-xs text-ink-subtle">
-                      {UI_COPY.timelineSection.siteLabel[lang]}
+                      {UI_COPY.timelineSection.siteLabel}
                     </dt>
-                    <dd className="mt-1 font-medium text-ink">{active.location[lang]}</dd>
+                    <dd className="mt-1 font-medium text-ink">{active.location}</dd>
                   </div>
                 </dl>
               </motion.article>
